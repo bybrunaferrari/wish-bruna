@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wishlist Bruna</title>
+<meta name="claude:search" content="Lista de desejos pessoal com produtos de maquiagem, acessórios, joias, roupas e fitness, separados em abas por categoria. Cada card mostra a foto do produto, nome, marca e um botão para abrir a loja. Visual elegante em vinho cereja e dourado suave, no estilo de uma marca de luxo; também conhecida como lista de presentes de aniversário.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--vinho:#7B1830;--rose:#A8324A;--claro:#E3A9B2;--ouro:#C9A27E;--bg:#FBF4F3;--ink:#2E1118;--card:#fff;--soft:#F3E4E3;--serif:"Playfair Display",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* Cabeçalho */
+header{background:var(--vinho);color:#FBF4F3;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -10% -60% auto;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,rgba(227,169,178,.28),transparent 62%);pointer-events:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:24px;padding:56px 20px 64px;position:relative;z-index:1}
+.kicker{font-size:14px;letter-spacing:.02em;color:var(--claro);margin:0 0 10px}
+h1{font:500 clamp(42px,7vw,72px)/1.02 var(--serif);margin:0;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--claro)}
+.lead{max-width:34em;margin:18px 0 0;color:#F1DCE0;font-size:17px}
+.nota{display:inline-flex;gap:10px;align-items:flex-start;margin-top:24px;padding:12px 16px;border:1px solid rgba(201,162,126,.55);border-radius:12px;font-size:14px;color:#F7E9EC;max-width:34em;background:rgba(46,17,24,.18)}
+.nota svg{flex:none;margin-top:2px}
+.vitrine{display:flex;justify-content:center;align-items:flex-end;gap:0}
+.vitrine div{width:34%;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;background:rgba(250,244,242,.1);border:1px solid rgba(227,169,178,.35);display:grid;place-items:center;margin:0 -2%}
+.vitrine div:nth-child(2){width:40%;background:rgba(250,244,242,.16);z-index:1;transform:translateY(-14px)}
+.vitrine svg{width:88%;height:auto}
+
+/* Abas */
+nav{position:sticky;top:0;z-index:5;background:rgba(250,244,242,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #EBD9D8}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 20px;max-width:1180px;margin:0 auto}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;font:500 15px var(--sans);color:var(--ink);background:transparent;border:1px solid transparent;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tab small{font-size:12px;color:var(--rose);margin-left:6px}
+.tab:hover{border-color:var(--claro)}
+.tab[aria-selected=true]{background:var(--vinho);color:#fff}
+.tab[aria-selected=true] small{color:var(--claro)}
+.tab:focus-visible,.btn:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+
+/* Lista */
+main{padding:44px 0 72px}
+.titulo{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:26px}
+h2{font:500 clamp(30px,4.4vw,42px)/1.08 var(--serif);margin:0;color:var(--vinho)}
+.titulo p{margin:0;color:#7A4650;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:24px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(46,17,24,.04),0 8px 24px rgba(123,24,48,.07);display:flex;flex-direction:column;transition:transform .35s ease,box-shadow .35s ease;animation:in .5s ease both}
+.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(46,17,24,.05),0 18px 40px rgba(123,24,48,.14)}
+.foto{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#F9EDED,#F0D8DB);display:grid;place-items:center;overflow:hidden}
+.foto svg,.foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.foto img{position:absolute;inset:0;object-fit:contain;padding:14px 10px 6px;object-position:center;filter:drop-shadow(0 10px 14px rgba(46,17,24,.12))}
+.foto.branco{background:#fff}
+.foto.branco img{object-fit:cover;padding:0;filter:none}
+.card:hover .foto svg,.card:hover .foto img{transform:scale(1.04)}
+.selo{position:absolute;top:12px;left:12px;font-size:12px;font-weight:500;background:rgba(255,255,255,.88);color:var(--vinho);padding:5px 10px;border-radius:999px}
+.selo.ouro{background:var(--ouro);color:#fff}
+.info{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1;gap:4px}
+.marca{font-size:13px;font-weight:600;color:var(--rose);letter-spacing:.01em}
+h3{font:500 21px/1.2 var(--serif);margin:0;color:var(--ink)}
+.det{font-size:14px;color:#7A4650;margin:2px 0 0}
+.preco{font-size:15px;font-weight:600;color:var(--vinho);margin-top:2px}
+.btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;background:var(--vinho);color:#fff;text-decoration:none;font-weight:500;font-size:15px;transition:background .25s,gap .25s}
+.btn:hover{background:#5F1225;gap:12px}
+.btn.livre{background:var(--soft);color:var(--vinho);cursor:default}
+.espaco{height:12px}
+.vazio{text-align:center;padding:60px 20px;color:#7A4650;background:#fff;border-radius:18px}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Rodapé */
+footer{background:var(--vinho);color:#F1DCE0;text-align:center;padding:56px 20px 64px}
+footer p{margin:0}
+footer .grande{font:500 italic clamp(28px,4vw,38px)/1.2 var(--serif);color:#FBF4F3}
+footer .peq{margin-top:12px;font-size:14px;color:var(--claro)}
+.laco{display:block;margin:0 auto 18px}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;padding:40px 20px 44px;gap:28px}
+  .vitrine{max-width:340px;margin:0 auto;width:100%}
+}
+@media(max-width:520px){
+  .wrap{padding:0 14px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .info{padding:12px 12px 14px}
+  h3{font-size:16px}
+  .marca{font-size:12px}
+  .det{font-size:13px}
+  .btn{font-size:14px;min-height:44px;border-radius:10px}
+  .btn .seta{display:none}
+  .selo{top:8px;left:8px;font-size:11px;padding:4px 8px}
+  main{padding:30px 0 56px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <p class="kicker">Minha lista de desejos</p>
+      <h1>Wishlist <em>Bruna</em></h1>
+    </div>
+    <div class="vitrine" id="vitrine" aria-hidden="true"></div>
+  </div>
+</header>
+
+<nav aria-label="Categorias"><div class="tabs" id="tabs" role="tablist"></div></nav>
+
+<main class="wrap">
+  <div class="titulo"><h2 id="titulo">Todos</h2><p id="contagem"></p></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <svg class="laco" width="54" height="30" viewBox="0 0 54 30" aria-hidden="true"><path d="M27 15C20 4 6 2 4 9s8 12 23 6zM27 15c7-11 21-13 23-6s-8 12-23 6z" fill="none" stroke="#C9A27E" stroke-width="1.6"/><path d="M27 15l-7 13M27 15l7 13" stroke="#C9A27E" stroke-width="1.6" stroke-linecap="round"/><circle cx="27" cy="15" r="3" fill="#C9A27E"/></svg>
+  <p class="grande">Obrigada pelo carinho 🤍</p>
+</footer>
+
+<script>
+{
+/* =====================================================================
+   CATEGORIAS — para criar uma nova, basta adicionar uma linha aqui.
+   A aba "Todos" é criada automaticamente.
+   ===================================================================== */
+const CATEGORIAS = [
+  { id: 'maquiagem',  nome: 'Maquiagem'  },
+  { id: 'acessorios', nome: 'Acessórios' },
+  { id: 'fitness',    nome: 'Fitness'    },
+  { id: 'roupas',     nome: 'Roupas'     },
+  { id: 'outros',     nome: 'Outros'     },
+];
+
+/* =====================================================================
+   PRODUTOS — um bloco por produto.
+   nome, marca, categoria (id acima), detalhe (cor/tamanho), link,
+   imagem ("ilustracao:tipo:cor" ou o endereço de uma foto),
+   fundo: 'branco' (opcional) mostra a foto com o fundo branco original da loja,
+   preco (texto livre, ex.: "R$ 89,90" — vazio não aparece),
+   prioridade: "alta" (ganha o selo "Desejo especial"), "media" ou "baixa".
+   ===================================================================== */
+const PRODUTOS = [
+  // ——— Maquiagem
+  { nome: 'Base líquida Hidra Glow', marca: 'Niina Secrets', categoria: 'maquiagem', detalhe: 'Cor 13',
+    link: 'https://www.amazon.com.br/dp/B08L43NNMY',
+    imagem: 'img/base.png', preco: '', prioridade: 'media' },
+  { nome: 'Hydra Gloss', marca: 'Kiko Milano', categoria: 'maquiagem', detalhe: 'Cor 35',
+    link: 'https://www.amazon.com.br/Hydra-Gloss-Milano-Pearly-Natural/dp/B093VK76NH',
+    imagem: 'img/gloss.png', preco: '', prioridade: 'media' },
+  { nome: 'Caneta delineadora Line My Eyes', marca: 'Océane', categoria: 'maquiagem', detalhe: 'Cor marrom',
+    link: 'https://www.amazon.com.br/dp/B0DHYMXB3X',
+    imagem: 'img/delineador.png', preco: '', prioridade: 'media' },
+  { nome: 'Blush', marca: 'Kiko Milano', categoria: 'maquiagem', detalhe: 'Cor 05',
+    link: 'https://www.amazon.com.br/dp/B07YQD8SQS',
+    imagem: 'img/blush.png', preco: '', prioridade: 'media' },
+  { nome: 'Kit de pincéis', marca: 'Máscavo', categoria: 'maquiagem', detalhe: '',
+    link: 'https://meli.la/17u6j9M',
+    imagem: 'img/pinceis.png', preco: '', prioridade: 'media' },
+
+  // ——— Acessórios
+
+  { nome: 'Pulseira mini círculos', marca: 'Bondai', categoria: 'acessorios', detalhe: 'Dourada',
+    link: 'https://www.usebondai.com/produtos/pulseira-mini-circulos-dourado-mk02c/',
+    imagem: 'img/bondai1.png', preco: '', prioridade: 'media' },
+  { nome: 'Pulseira mini círculos', marca: 'Bondai', categoria: 'acessorios', detalhe: 'Prata',
+    link: 'https://www.usebondai.com/produtos/pulseira-mini-circulos-prata-e1g18/',
+    imagem: 'img/bondai4.png', preco: '', prioridade: 'media' },
+  { nome: 'Pulseira torcida trabalhada', marca: 'Bondai', categoria: 'acessorios', detalhe: 'Dourada',
+    link: 'https://www.usebondai.com/produtos/pulseira-torcida-trabalhada-dourado-wfo9h/',
+    imagem: 'img/bondai5.png', preco: '', prioridade: 'media' },
+  { nome: 'Colar com inicial cravejada', marca: 'Bondai', categoria: 'acessorios', detalhe: 'Dourado',
+    link: 'https://www.usebondai.com/produtos/cordao-letra-cravejada-dourado/',
+    imagem: 'img/bondai9.png', preco: '', prioridade: 'media' },
+  { nome: 'Argolinha cravejada de zircônias 1,2 cm', marca: 'Bondai', categoria: 'acessorios', detalhe: 'Dourada',
+    link: 'https://www.usebondai.com/produtos/argolinha-zirconia-12-dourado-14ss5/',
+    imagem: 'img/bondai3.png', preco: '', prioridade: 'media' },
+  { nome: 'Argolinha cravejada de zircônias 1,2 cm', marca: 'Bondai', categoria: 'acessorios', detalhe: 'Prata',
+    link: 'https://www.usebondai.com/produtos/argolinha-zirconia-12-prata-hbqv2/',
+    imagem: 'img/bondai2.png', preco: '', prioridade: 'media' },
+  { nome: 'Argolinha cravejada de zircônias 1,5 cm', marca: 'Bondai', categoria: 'acessorios', detalhe: 'Dourada',
+    link: 'https://www.usebondai.com/produtos/argolinha-zirconia-15-dourado-qtefz/',
+    imagem: 'img/bondai10.png', preco: '', prioridade: 'media' },
+  { nome: 'Argolinha cravejada de zircônias 1,5 cm', marca: 'Bondai', categoria: 'acessorios', detalhe: 'Prata',
+    link: 'https://www.usebondai.com/produtos/argolinha-zirconia-15-prata-atda2/',
+    imagem: 'img/bondai11.png', preco: '', prioridade: 'media' },
+  { nome: 'Brinco redondo de microzircônias', marca: 'Bondai', categoria: 'acessorios', detalhe: 'Dourado',
+    link: 'https://www.usebondai.com/produtos/brinco-redondo-cravejado-de-microzirconias-dourado/',
+    imagem: 'img/bondai7.png', preco: '', prioridade: 'media' },
+  { nome: 'Brinco redondo de microzircônias', marca: 'Bondai', categoria: 'acessorios', detalhe: 'Prata',
+    link: 'https://www.usebondai.com/produtos/brinco-redondo-cravejado-de-microzirconias-prata/',
+    imagem: 'img/bondai6.png', preco: '', prioridade: 'media' },
+  { nome: 'Argolinha com medalhinha riscada', marca: 'Bondai', categoria: 'acessorios', detalhe: 'Prata',
+    link: 'https://www.usebondai.com/produtos/argolinha-pingente-medalhinha-riscada-prata-wlwr5/',
+    imagem: 'img/bondai8.png', preco: '', prioridade: 'media' },
+
+  // ——— Fitness
+  { nome: 'Legging fitness cinza básica', marca: 'DLK', categoria: 'fitness', detalhe: 'Tamanho M',
+    link: 'https://dlk.com.br/collections/basic/products/legging-fitness-feminina-cinza-basica-dlk?variant=47670823452884',
+    imagem: 'img/legging.png', preco: '', prioridade: 'media' },
+  { nome: 'Top nadador cinza básico', marca: 'DLK', categoria: 'fitness', detalhe: 'Tamanho P',
+    link: 'https://dlk.com.br/products/top-fitness-feminino-modelo-nadador-cinza-basico-dlk',
+    imagem: 'img/top.png', preco: '', prioridade: 'media' },
+
+  // ——— Roupas
+  { nome: 'Sandália salto bloco Panacota', marca: 'Arezzo', categoria: 'roupas', detalhe: 'Dourada ou off-white (mesmo modelo)',
+    link: 'https://www.arezzo.com.br/sandalia-off-white-salto-bloco-panacota/p/1005505980003U',
+    imagem: 'img/sandalia.png', preco: '', prioridade: 'media' },
+  { nome: 'Bolsa para sair', marca: 'Marca livre', categoria: 'roupas', detalhe: 'Off-white ou preta, sem preferência de modelo',
+    link: '',
+    imagem: 'ilustracao:bolsa:#EFE6DA', preco: '', prioridade: 'media' },
+  { nome: 'Calça pantalona alfaiatada com pregas', marca: 'Blue Steel', categoria: 'roupas', detalhe: 'Tamanho PP',
+    link: 'https://share.google/CxncRSzPSTsAdzc2E',
+    imagem: 'img/renner.png', preco: '', prioridade: 'media' },
+  { nome: 'Calça Isabel preta', marca: 'Davine', categoria: 'roupas', detalhe: 'Tamanho P',
+    link: 'https://www.davineoficial.com.br/calca-isabel-preta-686ad37464b3b/',
+    imagem: 'ilustracao:calca:#2B2326', preco: '', prioridade: 'media' },
+  { nome: 'Calça alfaiataria cintura alta cinza', marca: 'Beide', categoria: 'roupas', detalhe: 'Cor cinza',
+    link: 'https://www.beide.com.br/produtos/calca-feminina-alfaiataria-cintura-alta-cinza-lxjv2/?variant=1379978711',
+    imagem: 'img/beide.png', preco: '', prioridade: 'media' },
+  { nome: 'Calça alfaiataria cinza Erika', marca: 'Empório NM', categoria: 'roupas', detalhe: 'Cor cinza',
+    link: 'https://www.emporionm.com.br/produto/calca-alfaiataria-cinza-erika-822',
+    imagem: 'img/erika.png', preco: '', prioridade: 'media' },
+
+  // ——— Outros
+  { nome: 'Roupão atoalhado', marca: 'Marca livre', categoria: 'outros', detalhe: 'Sem preferência de modelo',
+    link: '',
+    imagem: 'ilustracao:roupao:#F3E9E4', preco: '', prioridade: 'media' },
+];
+
+/* ===================== Ilustrações (SVG) ===================== */
+const D = '#2E1118', G = '#C9A27E';
+const sombra = '<ellipse cx="100" cy="222" rx="62" ry="7" fill="#2E1118" opacity=".08"/>';
+const ILU = {
+  base: c => `<rect x="66" y="86" width="68" height="128" rx="12" fill="#fff" opacity=".8"/>
+    <rect x="72" y="108" width="56" height="100" rx="8" fill="${c}"/>
+    <rect x="80" y="64" width="40" height="24" rx="4" fill="${G}"/>
+    <rect x="93" y="46" width="14" height="20" rx="3" fill="${D}"/><rect x="104" y="48" width="22" height="6" rx="2" fill="${D}"/>
+    <rect x="82" y="138" width="36" height="38" rx="3" fill="#fff" opacity=".92"/>
+    <text x="100" y="155" font-family="Playfair Display,serif" font-size="8" text-anchor="middle" fill="${D}">SECRETS</text>
+    <text x="100" y="168" font-family="Playfair Display,serif" font-size="9" text-anchor="middle" fill="${D}">13</text>
+    <rect x="77" y="112" width="6" height="88" rx="3" fill="#fff" opacity=".3"/>`,
+  gloss: c => `<rect x="84" y="34" width="32" height="74" rx="6" fill="${D}"/>
+    <rect x="80" y="104" width="40" height="8" fill="${G}"/>
+    <rect x="80" y="110" width="40" height="106" rx="14" fill="${c}"/>
+    <rect x="87" y="118" width="7" height="88" rx="3.5" fill="#fff" opacity=".5"/>
+    <circle cx="150" cy="80" r="3" fill="${G}" opacity=".7"/><circle cx="58" cy="140" r="2" fill="${G}" opacity=".7"/>`,
+  delineador: c => `<path d="M42 206q44-16 100-6" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <g transform="rotate(-28 100 120)"><rect x="90" y="30" width="20" height="124" rx="5" fill="${D}"/>
+    <rect x="90" y="30" width="20" height="16" rx="5" fill="${G}"/><rect x="90" y="146" width="20" height="10" fill="${G}"/>
+    <path d="M92 156h16l-8 32z" fill="${c}"/><rect x="94" y="52" width="4" height="86" rx="2" fill="#fff" opacity=".18"/></g>`,
+  blush: c => `<circle cx="100" cy="84" r="52" fill="${D}"/><circle cx="100" cy="84" r="43" fill="#fff" opacity=".22"/>
+    <path d="M78 66a30 30 0 0 1 22-10" stroke="#fff" stroke-width="3" opacity=".5" fill="none" stroke-linecap="round"/>
+    <rect x="90" y="132" width="20" height="8" rx="2" fill="${G}"/>
+    <circle cx="100" cy="168" r="54" fill="${D}"/><circle cx="100" cy="168" r="43" fill="${c}"/>
+    <path d="M76 160q24-20 48 0M80 176q20-14 40 0" stroke="#fff" opacity=".28" stroke-width="3" fill="none"/>`,
+  pinceis: c => [-24, 0, 24].map((r, i) => `<g transform="rotate(${r} 100 214)">
+    <rect x="95.5" y="${120 - i % 2 * 8}" width="9" height="${94 + i % 2 * 8}" rx="4.5" fill="${D}"/>
+    <rect x="94" y="${98 - i % 2 * 8}" width="12" height="24" rx="2" fill="${G}"/>
+    <path d="M94 ${100 - i % 2 * 8}C88 ${76 - i % 2 * 8} 94 ${56 - i % 2 * 8} 100 ${48 - i % 2 * 8}C106 ${56 - i % 2 * 8} 112 ${76 - i % 2 * 8} 106 ${100 - i % 2 * 8}Z" fill="${i === 1 ? '#A8324A' : c}"/></g>`).join(''),
+  legging: c => `<path d="M66 42h68l6 172h-30l-10-122-10 122H60z" fill="${c}"/>
+    <rect x="66" y="42" width="68" height="16" fill="#000" opacity=".14"/>
+    <path d="M100 60v30" stroke="#000" opacity=".12" stroke-width="2"/>
+    <path d="M70 66l-6 140M130 66l6 140" stroke="#fff" opacity=".14" stroke-width="3"/>`,
+  top: c => `<g transform="translate(0 26)"><path d="M58 92C62 60 76 44 86 36l14 34 14-34c10 8 24 24 28 56l2 62H56z" fill="${c}"/>
+    <rect x="56" y="136" width="88" height="18" fill="#000" opacity=".14"/>
+    <path d="M86 36l14 34 14-34" stroke="#000" opacity=".12" fill="none" stroke-width="3"/>
+    <path d="M70 100q30 16 60 0" stroke="#fff" opacity=".16" stroke-width="3" fill="none"/></g>`,
+  calca: c => `<path d="M62 38h76l14 180h-40l-12-128-12 128H48z" fill="${c}"/>
+    <rect x="62" y="38" width="76" height="15" fill="#000" opacity=".18"/>
+    <rect x="72" y="36" width="4" height="19" fill="#000" opacity=".2"/><rect x="124" y="36" width="4" height="19" fill="#000" opacity=".2"/>
+    <circle cx="100" cy="45.5" r="3" fill="${G}"/>
+    <path d="M78 62L68 214M122 62l10 152" stroke="#fff" opacity=".2" stroke-width="1.6"/>
+    <path d="M100 53v34" stroke="#fff" opacity=".18" stroke-width="1.6"/>`,
+  sandalia: c => `<rect x="138" y="150" width="24" height="60" rx="3" fill="${G}"/>
+    <path d="M30 202q0-12 16-12l80-12q22-4 32-28h8v12q-12 26-40 32l-80 18q-16 4-16-10z" fill="#E2D4C6"/>
+    <path d="M54 192c4-40 40-44 54-8" stroke="${c}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M54 192c4-40 40-44 54-8" stroke="#000" opacity=".06" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M152 152V104" stroke="${c}" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="146" cy="104" rx="22" ry="8" fill="none" stroke="${c}" stroke-width="7"/>
+    <ellipse cx="146" cy="104" rx="22" ry="8" fill="none" stroke="#000" opacity=".06" stroke-width="7"/>
+    <circle cx="166" cy="104" r="3.5" fill="${G}"/>`,
+  bolsa: c => {
+    const b = (x, y, cor, s) => `<path d="M${x - 24} ${y}c0-38 48-38 48 0" stroke="${cor}" stroke-width="6" fill="none"/>
+      <rect x="${x - 46}" y="${y}" width="92" height="${74 * s}" rx="10" fill="${cor}"/>
+      <path d="M${x - 46} ${y + 10}a10 10 0 0 1 10-10h72a10 10 0 0 1 10 10v20l-46 14-46-14z" fill="#000" opacity=".1"/>
+      <rect x="${x - 7}" y="${y + 36}" width="14" height="10" rx="2" fill="${G}"/>`;
+    return b(122, 104, D, 1.2) + b(84, 126, c, 1.15);
+  },
+  roupao: c => `<path d="M72 44l-28 26 10 54 18-8v100h56V116l18 8 10-54-28-26z" fill="${c}"/>
+    <path d="M72 44l28 50 28-50-12-4-16 34-16-34z" fill="#000" opacity=".07"/>
+    <path d="M100 94l-28 122h28z" fill="#000" opacity=".05"/>
+    <path d="M72 140h56" stroke="${G}" stroke-width="5" stroke-linecap="round"/>
+    <path d="M108 140l10 34M106 140l-2 36" stroke="${G}" stroke-width="5" stroke-linecap="round"/>
+    <path d="M44 70l10 54M156 70l-10 54" stroke="#000" opacity=".08" stroke-width="3"/>
+    <rect x="76" y="150" width="20" height="18" rx="3" fill="#000" opacity=".06"/>`,
+  perfume: c => `<rect x="62" y="98" width="76" height="112" rx="16" fill="#fff" opacity=".7"/>
+    <rect x="68" y="116" width="64" height="88" rx="11" fill="${c}" opacity=".9"/>
+    <rect x="90" y="82" width="20" height="18" fill="${G}"/>
+    <rect x="76" y="42" width="48" height="42" rx="8" fill="${D}"/>
+    <rect x="74" y="122" width="6" height="74" rx="3" fill="#fff" opacity=".35"/>
+    <rect x="84" y="148" width="32" height="20" rx="2" fill="#fff" opacity=".85"/>`,
+};
+const desenho = (tipo, cor) => `<svg viewBox="0 0 200 250" role="img" aria-label="Ilustração" preserveAspectRatio="xMidYMid meet">${sombra}${(ILU[tipo] || ILU.perfume)(cor || '#E3A9B2')}</svg>`;
+
+/* ===================== Montagem da página ===================== */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const imagem = p => {
+  const v = String(p.imagem || '');
+  if (v.startsWith('ilustracao:')) { const [, t, c] = v.split(':'); return desenho(t, c); }
+  return `<img src="${esc(v)}" alt="${esc(p.nome)}" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(window.__ilu))">`;
+};
+window.__ilu = desenho('perfume');
+
+const ordem = { alta: 0, media: 1, baixa: 2 };
+const abas = [{ id: 'todos', nome: 'Todos' }, ...CATEGORIAS];
+const doTipo = id => (id === 'todos' ? PRODUTOS : PRODUTOS.filter(p => p.categoria === id))
+  .slice().sort((a, b) => (ordem[a.prioridade] ?? 1) - (ordem[b.prioridade] ?? 1));
+
+const card = (p, i) => `<article class="card" style="animation-delay:${Math.min(i, 10) * 45}ms">
+  <div class="foto${p.fundo === 'branco' ? ' branco' : ''}">${imagem(p)}${p.prioridade === 'alta' ? '<span class="selo ouro">Desejo especial</span>' : p.marca === 'Exemplo' ? '<span class="selo">Exemplo</span>' : ''}</div>
+  <div class="info">
+    <span class="marca">${esc(p.marca)}</span>
+    <h3>${esc(p.nome)}</h3>
+    ${p.detalhe ? `<p class="det">${esc(p.detalhe)}</p>` : ''}
+    ${p.preco ? `<span class="preco">${esc(p.preco)}</span>` : ''}
+    <div class="espaco"></div>
+    ${p.link
+      ? `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">Ver produto <span class="seta" aria-hidden="true">→</span></a>`
+      : `<span class="btn livre">${p.marca === 'Exemplo' ? 'Em breve' : 'Escolha livre'}</span>`}
+  </div>
+</article>`;
+
+const tabs = document.getElementById('tabs');
+tabs.innerHTML = abas.map(a => `<button class="tab" role="tab" id="aba-${a.id}" data-id="${a.id}" aria-selected="false">${esc(a.nome)}<small>${doTipo(a.id).length}</small></button>`).join('');
+
+const mostrar = id => {
+  if (!abas.some(a => a.id === id)) id = 'todos';
+  const lista = doTipo(id);
+  for (const b of tabs.children) b.setAttribute('aria-selected', b.dataset.id === id);
+  document.getElementById('titulo').textContent = abas.find(a => a.id === id).nome;
+  document.getElementById('contagem').textContent = lista.length === 1 ? '1 desejo' : `${lista.length} desejos`;
+  document.getElementById('grid').innerHTML = lista.length
+    ? lista.map(card).join('')
+    : '<p class="vazio">Novidades chegando em breve por aqui.</p>';
+  const ativa = document.getElementById('aba-' + id);
+  ativa && ativa.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+};
+
+tabs.addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  const id = b.dataset.id;
+  if (location.hash.slice(1) !== id) location.hash = id; else mostrar(id);
+  const nav = document.querySelector('nav');
+  if (nav.getBoundingClientRect().top > 1) return;
+  window.scrollTo({ top: nav.offsetTop, behavior: 'smooth' });
+});
+window.addEventListener('hashchange', () => mostrar(location.hash.slice(1)));
+
+document.getElementById('vitrine').innerHTML = [['gloss', '#D99A9C'], ['perfume', '#E7B7BF'], ['blush', '#D98C8F']].map(([t, c]) => `<div>${desenho(t, c)}</div>`).join('');
+
+mostrar(location.hash.slice(1) || 'todos');
+}
+</script>
+</body>
+</html>
